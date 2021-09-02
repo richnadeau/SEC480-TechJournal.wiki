@@ -21,4 +21,4 @@ After a bit of loading, you will hit a screen that looks like this
 
 Hit enter at this page, then F11 at the next page to accept User License Agreement. It will then scan for network drives and pick up two drives. We will want to install on the smaller Micron drive now so select that drive and hit enter. It will then scan the drive to see if there is an ESXi or VMFS found on it. If a VMFS is found on it you can click enter on the message saying it cannot be preserved. If an ESXi is found it will ask if you want to upgrade or Install ESXi, you will want to install it and overwrite VMFS.
 
-On the next screen you will want to select US Default for keyboard layout. Then you will set up the root password for the ESXi (DO NOT forget this password, it is unrecoverable)
+On the next screen you will want to select US Default for keyboard layout. Then you will set up the root password for the ESXi (DO NOT forget this password, it is unrecoverable) After that you will be prompted to install the ESXi so click F11 to do so.
