@@ -1,0 +1,1 @@
+Tech Journal Entries for Milestone 1 will go under here.
