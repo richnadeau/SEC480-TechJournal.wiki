@@ -1,1 +1,10 @@
-Welcome to the SEC480-TechJournal wiki!
+Welcome to Richie's SEC480-TechJournal wiki!
+
+Chronological Journal
+
+**Environment**
+
+-Network Diagram
+
+-System Inventory
+
