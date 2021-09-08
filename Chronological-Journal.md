@@ -1,0 +1,31 @@
+**9/2/2021**
+
+-Logged into SuperMicro server and mounted VMWare Installer
+
+-Installed VMWare ESXi but got stuck as I could not log in with my recently made creds
+
+**9/3/2021**
+
+-Was able to do get to my ESXi install and wipe the previous student's install
+
+-Created Datastore
+
+-Created VSwitch
+
+-Created first VM on the ESXi (480-fw8)
+
+**9/6/2021**
+
+-Booted up and Configured Firewall
+
+-Took a snapshot of base Firewall
+
+-Create xubuntu VM
+
+-Ran set up script and snapshotted a base xubuntu
+
+**9/7/2021**
+
+-Put xubuntu on the 480-WAN network
+
+-Created new admin user for xUbuntu and deleted base one
