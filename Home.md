@@ -4,7 +4,7 @@ Welcome to Richie's SEC480-TechJournal wiki!
 
 **Environment**
 
--[Network Diagram](https://github.com/richnadeau/SEC480-TechJournal/wiki/Network-Map)
+-[Network Map](https://github.com/richnadeau/SEC480-TechJournal/wiki/Network-Map)
 
 -[System Inventory](https://github.com/richnadeau/SEC480-TechJournal/wiki/Inventory)
 
