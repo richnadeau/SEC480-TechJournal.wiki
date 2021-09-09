@@ -23,7 +23,7 @@ After a bit of loading, you will hit a screen that looks like this
 
 ![](https://github.com/richnadeau/SEC480-TechJournal/blob/main/Screenshots/IVMESXI/IVMESXISS2.png?raw=true)
 
-Hit enter at this page, then F11 at the next page to accept User License Agreement. It will then scan for network drives and pick up two drives. We will want to install on the smaller Micron drive now so select that drive and hit enter. It will then scan the drive to see if there is an ESXi or VMFS found on it. If a VMFS is found on it you can click enter on the message saying it cannot be preserved. If an ESXi is found it will ask if you want to upgrade or Install ESXi, you will want to install it and overwrite VMFS.
+Hit enter at this page, then F11 at the next page to accept User License Agreement. It will then scan for network drives and pick up two drives. We will want to install on the smaller Micron drive now so select that drive and hit enter. It will then scan the drive to see if there is an ESXi or VMFS found on it. If a VMFS is found on it you can click enter on the message saying it cannot be preserved. If an ESXi is found it will ask if you want to upgrade or Install ESXi, you will want to install it and overwrite VMFS or the previous ESXi install.
 
 On the next screen you will want to select US Default for keyboard layout. Then you will set up the root password for the ESXi (DO NOT forget this password, it is unrecoverable) After that you will be prompted to install the ESXi so click F11 to do so.
 
@@ -31,7 +31,11 @@ After it finishes installing unmount the drive via the supermicro web page as op
 
 ![](https://github.com/richnadeau/SEC480-TechJournal/blob/main/Screenshots/IVMESXI/IVMESXISS3.png?raw=true)
 
-From here you will be able to hit F2 and put in your recently made root creds to configure the ESXi. First we will give the server its assigned static IP. To do this we will go into Configure Management Network>IPv4 Configuration. When there you will select Set Static IPv4 Address and insert your assigned ESXi IP and then hit enter. After that you will configure the DNS statically and make your hostname "superx". Double check to make sure DNS suffix is cyber.local before hitting escape and hitting yes to apply changes to network settings.
+From here you will be able to hit F2 and put in your recently made root creds to configure the ESXi. 
+
+**NOTE:** If your root credentials are not working it is possible that you booted up into a previous ESXi install. To fix this reboot and hit f11 to get to the boot menu and make sure to select the drive that you recently installed your ESXi on 
+
+First we will give the server its assigned static IP. To do this we will go into Configure Management Network>IPv4 Configuration. When there you will select Set Static IPv4 Address and insert your assigned ESXi IP and then hit enter. After that you will configure the DNS statically and make your hostname "superx". Double check to make sure DNS suffix is cyber.local before hitting escape and hitting yes to apply changes to network settings.
 ## ISOs and Networking
 **Adding ISOs**
 
