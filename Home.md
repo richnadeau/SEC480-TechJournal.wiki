@@ -1,4 +1,4 @@
-Welcome to Richie's SEC480-TechJournal wiki!
+##Welcome to Richie's SEC480-TechJournal wiki!
 
 [Chronological Journal](https://github.com/richnadeau/SEC480-TechJournal/wiki/Chronological-Journal)
 
