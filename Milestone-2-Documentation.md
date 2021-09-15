@@ -36,3 +36,7 @@ After this, we will run a disk clean up using the Windows disk clean up app and 
 WE will now want to pull a raw unattend file from Devin's repository by running this wget command:
 
 `wget http://raw.githubusercontent.com/gmcyber/480share/master/unattend.xml -OutFile C:\unattend.xml`
+
+We will now sysprep our system using command line rather than the GUI, so you can close the GUI sysprep window. Put this in command line now (If it fails just reboot your system):
+
+`C:\Windows\System32\Sysprep.exe /oobe /generalize /unattend:C:\unattend.xml`
