@@ -10,3 +10,5 @@ When at the admin password screen, hit ctrl+shift+f3 to get to sysprep mode. You
 (SS-1)
 
 Move this window to the side for now and open a PS Admin box. In PS Admin run `sconfig` and we will set up some things here. Hit 5 to change Window Updates to Manual Only then Hit 6 to download and install update until there is no more. (This may take a while and require multiple reboots and update checks) Also make sure Remote management is enabled as well as the time is set to Eastern Time.
+
+When all the updates are finally installed and you get a message saying something along the lines of "no more applicable updates" when you check, you will the want to install VMWare tools to the server. Go to back to your vSphere ESXi environment and right click on the server VM>Guest OS> Install VMWare tools. You will then be able to install VMware tools on the server with the mounted installer via file explorer.
