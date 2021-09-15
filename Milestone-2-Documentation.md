@@ -13,4 +13,7 @@ Move this window to the side for now and open a PS Admin box. In PS Admin run `s
 
 When all the updates are finally installed and you get a message saying something along the lines of "no more applicable updates" when you check, you will the want to install VMWare tools to the server. Go to back to your vSphere ESXi environment and right click on the server VM>Guest OS> Install VMWare tools. You will then be able to install VMware tools on the server with the mounted installer via file explorer. (In the drive run the 64installers then do a complete install of it.
 
-After it is installed, do not restart yet to finish configuration. Create deployer admin account using lusrmgr.msc (make sure to remember password and make sure it never expires!)
+After it is installed, do not restart yet to finish configuration. Create deployer admin account using lusrmgr.msc (make sure to remember password and make sure it never expires!) To make sure you have done this correctly type in the following command and make sure you get the following response:
+
+SS2
+
