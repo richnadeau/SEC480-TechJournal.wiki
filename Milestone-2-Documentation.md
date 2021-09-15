@@ -30,3 +30,9 @@ Next we will want to install an SSH Server on the server by running the followin
 `Set-ItemProperty "HKLM:\Software\Microsoft\Powershell\1\ShellIds" -Name ConsolePrompting -Value $true`
 
 `New-ItemProperty -Path HKLM:\Software\OpenSSH -Name DefaultShell -Value "C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe" -PropertyType String -Force`
+
+After this, we will run a disk clean up using the Windows disk clean up app and checking everything off, go to more options to check and see if there is any shadow copies which there shouldn't be and then click ok. After this finished, we will finally move onto sysprepping the server.
+
+WE will now want to pull a raw unattend file from Devin's repository by running this wget command:
+
+`wget http://raw.githubusercontent.com/gmcyber/480share/master/unattend.xml -OutFile C:\unattend.xml`
