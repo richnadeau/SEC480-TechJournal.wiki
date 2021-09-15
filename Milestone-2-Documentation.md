@@ -5,4 +5,8 @@ Upload the ISOs to your datastore via rackstation and then you can create the VM
 
 After the VM is created boot it up and wait for set up (may take a while). Go through the defaults until you get to selecting the operating system that we want. We will want the Server 2019 (Desktop Experience) for the GUI. Then go through the defaults until you get to built in Admin password part.
 
-When at the admin password screen, hit ctrl+shift+f3 to get to sysprep mode.
+When at the admin password screen, hit ctrl+shift+f3 to get to sysprep mode. You can select yes to be discoverable by the network if that pops up but you should be looking at a window that looks like this if done successfully.
+
+(SS-1)
+
+Move this window to the side for now and open a PS Admin box. In PS Admin run `sconfig` and we will set up some things here. Hit 5 to change Window Updates to Manual Only then Hit 6 to download and install update until there is no more. (This may take a while and require multiple reboots and update checks) Also make sure Remote management is enabled as well as the time is set to Eastern Time.
