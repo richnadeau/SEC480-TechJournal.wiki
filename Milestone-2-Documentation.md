@@ -22,3 +22,11 @@ SS2
 Next we will want to install an SSH Server on the server by running the following commands as admin PS.
 
 `Add-WindowsCapability -Online -Name OpenSSH.Server~~~~0.0.1.0`
+
+`Start-Service sshd`
+
+`Set-Service -Name sshd -StartupType Automatic`
+
+`Set-ItemProperty "HKLM:\Software\Microsoft\Powershell\1\ShellIds" -Name ConsolePrompting -Value $true`
+
+`New-ItemProperty -Path HKLM:\Software\OpenSSH -Name DefaultShell -Value "C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe" -PropertyType String -Force`
