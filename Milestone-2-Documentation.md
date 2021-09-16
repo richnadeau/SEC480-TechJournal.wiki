@@ -98,3 +98,15 @@ NOTE: If you are having trouble with the above command make sure the account you
 `Set-DhcpServerv4Scope -ScopeId 10.0.17.4 -LeaseDuration 1.00:00:00`
 
 `Restart-service DHCPserver`
+
+After this is done your DHCP Scope should look something like this:
+
+SS-2
+
+Now is a good time to put your xubuntu-wan machine on DHCP.
+
+## Enabling Remote Desktop
+
+To enable Remote Desktop on your DC, run this following command:
+
+`Set-ItemProperty -Path 'HKLM:\System\CurrentControlSet\Control\Terminal Server' -name "fDenyTSConnections" -value 0`
