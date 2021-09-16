@@ -42,3 +42,7 @@ We will now sysprep our system using command line rather than the GUI, so you ca
 `C:\Windows\System32\Sysprep.exe /oobe /generalize /unattend:C:\unattend.xml`
 
 After your server syspreps itself, it will power off. When powered off, we will disconnect the datastore iso and make sure host device is not connected at power on. When this is done, take a base snapshot of the Windows Server VM.
+
+## Setting up the Network
+
+Before we can start installing/configuring ADDS, DNS, and DHCP on our server via SSH PS, we need to edit the network settings. Edit our AD/DC's network settings so that 10.0.17.4 is the static IP, 255.255.255.0 is the subnet mask, and 10.0.17.2 is the gateway and DNS. Also edit the hostname to DCx before continuing onwards. Then restart the server and we can being Installing and configuring the server via SSH PS on our xubuntu machine.
