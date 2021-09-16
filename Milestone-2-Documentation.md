@@ -111,6 +111,20 @@ To enable Remote Desktop on your DC, run this following command:
 
 `Set-ItemProperty -Path 'HKLM:\System\CurrentControlSet\Control\Terminal Server' -name "fDenyTSConnections" -value 0`
 
+`Enable-NetworkFirewallRule -DisplayGroup "Remote Desktop"`
+
+Next we will want to install Remmina on our xubuntu in order to test that our remote desktop connection works. On the xubuntu WAN machine run these commands to install Remmina:
+
+`sudo apt-add-repository ppa:remmina-ppa-team/remmina-next`
+
+`sudo apt update`
+
+`sudo apt install remmina remmina-plugin-rdp remmina-plugin-secret`
+
+After this you will be able to set up and use the Remmina application to remote desktop into your Domain Controller.
+
+![](https://github.com/richnadeau/SEC480-TechJournal/blob/main/Screenshots/RDP/RDPSS.PNG?raw=true)
+
 ## Creating my named Domain Admin User
 
 Again, through Powershell, we will be creating my Domain Admin account to use for future Milestones. Follow these following commands on SSH Powershell session:
