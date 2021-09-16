@@ -29,3 +29,11 @@
 -Put xubuntu on the 480-WAN network
 
 -Created new admin user for xUbuntu and deleted base one
+
+**9/15/2021**
+
+-Sysprepped Windows Server
+
+-Snapshotted Base Windows
+
+-Configured IP/Hostname for DC8
