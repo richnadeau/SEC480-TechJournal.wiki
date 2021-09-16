@@ -40,3 +40,5 @@ WE will now want to pull a raw unattend file from Devin's repository by running 
 We will now sysprep our system using command line rather than the GUI, so you can close the GUI sysprep window. Put this in command line now (If it fails just reboot your system):
 
 `C:\Windows\System32\Sysprep.exe /oobe /generalize /unattend:C:\unattend.xml`
+
+After your server syspreps itself, it will power off. When powered off, we will disconnect the datastore iso and make sure host device is not connected at power on. When this is done, take a base snapshot of the Windows Server VM.
