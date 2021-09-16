@@ -65,4 +65,32 @@ Now we will want to create a new AD Forest, Install DNS, and Promote server to D
 
 `Install-ADDSForest -DomainName nadeau.local -InstallDns`
 
-You will then be prompted to insert SafeAdmin Password, and then hit "A" on the next prompt to continue the operation of configuring the target server to be the DC, installing DNS, and rebooting it. 
+You will then be prompted to insert SafeAdmin Password, and then hit "A" on the next prompt to continue the operation of configuring the target server to be the DC, installing DNS, and rebooting it. After the reboot, SSH back into the Windows Server and Install DHCP Service using this command:
+
+`Add-WindowsFeature DHCP`
+
+To check if Features were installed ok use `Get-WindowsFeature` to see if the correct features are "X'd" off
+
+SS-2
+
+## Configuring DNS/DHCP
+
+Let's add a reverse look up zone for our WAN network and then add a DNS A Record with PTR for VCenter.rich.local by putting in the following commands in our SSH Powershell session:
+
+`Add-DnsServerPrimaryZone -NetworkID "10.0.17.0/24" -ReplicationScope "Domain"`
+
+`Add-DNSServerResourceRecordA -CreatePtr -Name Vcenter -IPv4Address 10.0.17.3 -ZoneName nadeau.local`
+
+After running these commands your DNS should look something like this:
+
+SS-1
+
+Moving onto DHCP, this is how you will want to configure it on SSH PowerShell session:
+
+`Name "DHCP Scope" -StartRange 10.0.17.101 -EndRange 10.0.17.150 -SubnetMask 255.255.255.0`
+
+`Set-DhcpServerV4OptionValue -DnsServer 10.0.17.4 -Router 10.0.17.2`
+
+`Set-DhcpServerv4Scope -ScopeId 10.0.17.4 -LeaseDuration 1.00:00:00`
+
+`Restart-service DHCPserver`
