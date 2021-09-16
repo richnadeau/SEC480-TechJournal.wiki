@@ -9,7 +9,7 @@ After the VM is created boot it up and wait for set up (may take a while). Go th
 
 When at the admin password screen, hit ctrl+shift+f3 to get to sysprep mode. You can select yes to be discoverable by the network if that pops up but you should be looking at a window that looks like this if done successfully.
 
-(SS-1)
+![](https://raw.githubusercontent.com/richnadeau/SEC480-TechJournal/main/Screenshots/SYSPREP/SYSPREPSS1.png)
 
 Move this window to the side for now and open a PS Admin box. In PS Admin run `sconfig` and we will set up some things here. Hit 5 to change Window Updates to Manual Only then Hit 6 to download and install update until there is no more. (This may take a while and require multiple reboots and update checks) Also make sure Remote management is enabled as well as the time is set to Eastern Time.
 
@@ -17,7 +17,7 @@ When all the updates are finally installed and you get a message saying somethin
 
 After it is installed, do not restart yet to finish configuration. Create deployer admin account using lusrmgr.msc (make sure to remember password and make sure it never expires!) To make sure you have done this correctly type in the following command and make sure you get the following response:
 
-SS2
+![](https://raw.githubusercontent.com/richnadeau/SEC480-TechJournal/main/Screenshots/SYSPREP/SYSPREPSS2.png)
 
 Next we will want to install an SSH Server on the server by running the following commands as admin PS.
 
