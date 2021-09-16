@@ -10,5 +10,10 @@ After it finishes uploading to your datastore you will want to take a look in yo
 
 It will open a window with multiple options. Click Install>Next>Accept Terms, Next>Next>ESXi host - super8.cyber.local, HTTPS port - 443, usernam/pass - ESXi root/pass, next, Accept certificate>VM name - vcenter, root password - strong root password, next>Deployment Size - Tiny, Storage Size - Default, next>select datastore2, enable thin disk mode, next> Network - 480-WAN, FQDN - vcenter.nadeau.local, IP Address - 10.0.17.3, Mask 24,  Gateway 17.2, DNS 17.4, next> Check summary
 
-SS-1
+SS-1,2
 
+When vCenter finishes stage 1 of deployment process, hit continue to start stage 2 of it. Hit next>time sync mode - sync with NTP servers [pool.ntp.org],next>Create New SSO Domain, vsphere.local, admin/pass, next>uncheck join CEIP, next>Check final summary
+
+SS-3
+
+Hit finish to complete the install when ready.
