@@ -34,6 +34,6 @@
 
 -Sysprepped Windows Server
 
--Snapshotted Base Windows
+-Snapshotted Base Windows Server
 
 -Configured IP/Hostname for DC8
