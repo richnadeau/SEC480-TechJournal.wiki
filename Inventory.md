@@ -4,4 +4,4 @@
 |[super8](https://github.com/richnadeau/SEC480-TechJournal/wiki/Milestone-Documentation#installing-vmware-esxi)|CYBER.LOCAL|192.168.3.18|ESXi|
 |[480-fw8](https://github.com/richnadeau/SEC480-TechJournal/wiki/Milestone-Documentation#vyos-config-and-xubuntu-wan-vm-creation)|CYBER.LOCAL, 480-WAN|192.168.3.48, 10.0.17.2 |VyOS|
 |[xubuntu-wan-starlord](https://github.com/richnadeau/SEC480-TechJournal/wiki/Milestone-Documentation#xubuntu-wan-config)|480-WAN|10.0.17.100|xubuntu|
-|[DC8]()|480-WAN|10.0.17.4|Windows ADDS/DNS/DHCP|
+|[DC8](https://github.com/richnadeau/SEC480-TechJournal/wiki/Milestone-2-Documentation#installing--configuring-addsdnsdhcp-through-ssh--powershell)|480-WAN|10.0.17.4|Windows ADDS/DNS/DHCP|
