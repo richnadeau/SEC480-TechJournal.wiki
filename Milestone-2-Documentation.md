@@ -59,7 +59,7 @@ When remoted in it should look something like this
 
 Now we will want to install ADDS, insert this command in our SSH PowerShell session to get there
 
-`Add-WindowsFeature AD-Domain-Services`
+`Add-WindowsFeature AD-Domain-Services -IncludeManagementTools`
 
 Now we will want to create a new AD Forest, Install DNS, and Promote server to Domain Controller. Follow these commands and NOTE that you will want to have your hostname changed before this point:
 
@@ -67,7 +67,7 @@ Now we will want to create a new AD Forest, Install DNS, and Promote server to D
 
 You will then be prompted to insert SafeAdmin Password, and then hit "A" on the next prompt to continue the operation of configuring the target server to be the DC, installing DNS, and rebooting it. After the reboot, SSH back into the Windows Server and Install DHCP Service using this command:
 
-`Add-WindowsFeature DHCP`
+`Add-WindowsFeature DHCP -IncludeManagementTools`
 
 To check if Features were installed ok use `Get-WindowsFeature` to see if the correct features are "X'd" off
 
@@ -86,6 +86,10 @@ After running these commands your DNS should look something like this:
 SS-1
 
 Moving onto DHCP, this is how you will want to configure it on SSH PowerShell session:
+
+`Add-DhcpServerInDC -DnsName DC8.nadeau.local -IPAddress 10.0.17.4`
+
+NOTE: If you are having trouble with the above command make sure the account you are using is an Enterprise Admin.
 
 `Name "DHCP Scope" -StartRange 10.0.17.101 -EndRange 10.0.17.150 -SubnetMask 255.255.255.0`
 
