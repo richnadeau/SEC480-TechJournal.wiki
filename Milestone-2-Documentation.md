@@ -52,3 +52,17 @@ Before we can start installing/configuring ADDS, DNS, and DHCP on our server via
 After the hostname and IP is set for DCx, you can ssh into it using your xubuntu box via terminal:
 
 `ssh deployer@10.0.17.4`
+
+When remoted in it should look something like this
+
+(SS-1)
+
+Now we will want to install ADDS, insert this command in our SSH PowerShell session to get there
+
+`Add-WindowsFeature AD-Domain-Services`
+
+Now we will want to create a new AD Forest, Install DNS, and Promote server to Domain Controller. Follow these commands and NOTE that you will want to have your hostname changed before this point:
+
+`Install-ADDSForest -DomainName nadeau.local -InstallDns`
+
+You will then be prompted to insert SafeAdmin Password, and then hit "A" on the next prompt to continue the operation of configuring the target server to be the DC, installing DNS, and rebooting it. 
