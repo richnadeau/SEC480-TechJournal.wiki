@@ -55,7 +55,7 @@ After the hostname and IP is set for DCx, you can ssh into it using your xubuntu
 
 When remoted in it should look something like this
 
-(SS-1)
+![](https://github.com/richnadeau/SEC480-TechJournal/blob/main/Screenshots/ADDS/ADDSSS1.PNG?raw=true)
 
 Now we will want to install ADDS, insert this command in our SSH PowerShell session to get there
 
@@ -71,7 +71,7 @@ You will then be prompted to insert SafeAdmin Password, and then hit "A" on the 
 
 To check if Features were installed ok use `Get-WindowsFeature` to see if the correct features are "X'd" off
 
-SS-2
+![](https://github.com/richnadeau/SEC480-TechJournal/blob/main/Screenshots/ADDS/ADDSSS2.PNG?raw=true)
 
 ## Configuring DNS/DHCP
 
@@ -83,7 +83,7 @@ Let's add a reverse look up zone for our WAN network and then add a DNS A Record
 
 After running these commands your DNS should look something like this:
 
-SS-1
+![](https://github.com/richnadeau/SEC480-TechJournal/blob/main/Screenshots/DNSDHCP/DNSDHCPSS1.PNG?raw=true)
 
 Moving onto DHCP, this is how you will want to configure it on SSH PowerShell session:
 
@@ -101,7 +101,7 @@ NOTE: If you are having trouble with the above command make sure the account you
 
 After this is done your DHCP Scope should look something like this:
 
-SS-2
+![](https://github.com/richnadeau/SEC480-TechJournal/blob/main/Screenshots/DNSDHCP/DNSDHCPSS2.PNG?raw=true)
 
 Now is a good time to put your xubuntu-wan machine on DHCP.
 
@@ -129,4 +129,4 @@ NOTE: Do the same command for adding deployer to 'Enterprise Admins'
 
 This what your created domain admin account should look like after it is created:
 
-SS-3
+![](https://github.com/richnadeau/SEC480-TechJournal/blob/main/Screenshots/DNSDHCP/DNSDHCPSS3.PNG?raw=true)
