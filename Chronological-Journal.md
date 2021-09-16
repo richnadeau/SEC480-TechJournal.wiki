@@ -37,3 +37,17 @@
 -Snapshotted Base Windows Server
 
 -Configured IP/Hostname for DC8
+
+**9/16/2021**
+
+-Installed and Configured ADDS via SSH PS on DC8
+
+-Created nadeau.local domain
+
+-Installed and Configured DNS/DHCP via SSH PS on DC8
+
+-Added Named Domain Admin User on nadeau.local
+
+-Enabled Remote Desktop on DC8
+
+-Changed DNS server for xubuntu to point to DC8 and installed Remmina on xubuntu as well.
