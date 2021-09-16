@@ -110,3 +110,23 @@ Now is a good time to put your xubuntu-wan machine on DHCP.
 To enable Remote Desktop on your DC, run this following command:
 
 `Set-ItemProperty -Path 'HKLM:\System\CurrentControlSet\Control\Terminal Server' -name "fDenyTSConnections" -value 0`
+
+## Creating my named Domain Admin User
+
+Again, through Powershell, we will be creating my Domain Admin account to use for future Milestones. Follow these following commands on SSH Powershell session:
+
+`New-ADUser -Name rich.nadeau-adm -DisplayName 'Richie Nadeau Admin' -ChangePasswordAtLogon $false`
+
+`Set-ADAccountPassword rich.nadeau-adm`
+
+NOTE: For this make sure the first prompt you put in is blank as there is no password on the account yet.
+
+`ADD-ADGroupMember -Identity 'Domain Admins' -Members rich.nadeau-adm`
+
+NOTE: Do the same command for adding deployer to 'Enterprise Admins'
+
+`Enable-ADAccount rich.nadeau-adm`
+
+This what your created domain admin account should look like after it is created:
+
+SS-3
