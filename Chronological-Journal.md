@@ -51,3 +51,5 @@
 -Enabled Remote Desktop on DC8
 
 -Changed DNS server for xubuntu to point to DC8 and installed Remmina on xubuntu as well.
+
+-Installed and configured vCenter and added my Super8.cyber.local ESXi as a Host
