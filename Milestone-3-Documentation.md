@@ -25,6 +25,6 @@ When navigated to the vcenter web page, click Launch VSPHERE CLIENT (HTML5) and 
 
 We will now begin to add hosts to this Datacenter, right-click the new "nadeau.local" datacenter that popped up and hit add host. Now add the host superx.cyber.local, next>root creds for superx,next>next>evaluation license, next>next>next>nadeau.local datacenter, next> Check summary then you can finish
 
-![](https://github.com/richnadeau/SEC480-TechJournal/blob/main/Screenshots/VCENTER/VCENTERSS4.PNG?raw=true)
+![](https://github.com/richnadeau/SEC480-TechJournal/blob/main/Screenshots/VCENTER/VCENTERSS4.png?raw=true)
 
 You should now be able to see you super8 ESXi and its VMs in your vSphere client now.
