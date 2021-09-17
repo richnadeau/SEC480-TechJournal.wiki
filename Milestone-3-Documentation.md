@@ -17,4 +17,12 @@ When vCenter finishes stage 1 of deployment process, hit continue to start stage
 
 ![](https://github.com/richnadeau/SEC480-TechJournal/blob/main/Screenshots/VCENTER/VCENTERSS3.PNG?raw=true)
 
-Hit finish to complete the install when ready.
+Hit finish to complete the install when ready. After a while, you will eventually reach the Stage 2 completion screen. You can now navigate to https://vcenter.nadeau.local to get to the "Getting Started" Page.
+
+When navigated to the vcenter web page, click Launch VSPHERE CLIENT (HTML5) and login as recently created admin account (administrator@vsphere.local). When logged in we are going to create a new datacenter by right-clicking "vcenter.nadeau.local" that has the green/yellow squares next to it and clicking New Datacenter... and naming it nadeau.local before adding it.
+
+We will now begin to add hosts to this Datacenter, right-click the new "nadeau.local" datacenter that popped up and hit add host. Now add the host superx.cyber.local, next>root creds for superx,next>next>evaluation license, next>next>next>nadeau.local datacenter, next> Check summary then you can finish
+
+![](https://github.com/richnadeau/SEC480-TechJournal/blob/main/Screenshots/VCENTER/VCENTERSS4.PNG?raw=true)
+
+You should now be able to see you super8 ESXi and its VMs in your vSphere client now.
