@@ -64,4 +64,4 @@
 
 -Installed PowerShell + PowerCLI onto xubuntu machine
 
--Created "fog" VM off of Base CentOS7 Image
+-Created "fog" VM off of Base CentOS7 Image via PowerCLI
