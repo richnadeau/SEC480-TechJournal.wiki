@@ -40,5 +40,14 @@ You can also go to Menu>Administration>Licensing>Licenses to check to make sure 
 
 ## CentOS 7 Base Image
 
+First, you will want to upload the CentOS7 ISO to our ISOs directory in our datastore the same way we have with other ISOs. If you get an error when trying to upload CentOS ISO navigate to your superx ESXi, accept the certificate, then repeat the upload, it should work now. After that is done, we will begin to create a Base snapshot for CentOS.
 
+Create New VM on Vcenter where your other VMs are located, Create new VM, next>name it "centos7.2009.base", next>next>put it on datastore2, next>Compatible with 6.5, next>Linux, CentOS7(64-bit), next>1 CPU, 2GB RAM, 16GB thin provisioned HDD, put it on VM Network, add another HDD 30GB thin provisioned, CD ROM datastore ISO CentOS7 ISO connect at power on, next> Check Summary:
 
+(SS-1+2)
+
+Then you will power it on. Press Enter to begin installation process after it boots up. When created with CentOS7 Installer GUI, make sure English US keyboard is selected and hit continue, go to installation destination and make sure the OS is installed on the 16 GB drive and hit done, then go to software selection and make sure you select infrastructure server and hit done there. Before beginning installation, make sure your options look something like this:
+
+(SS-3)
+
+After beginning installation you will want to set root password and create deployer account that shares the same password. Make sure the deployer account is an administrator. When this is finished we will wait for the installation to complete. You will need to reboot in order for installation to complete. 
