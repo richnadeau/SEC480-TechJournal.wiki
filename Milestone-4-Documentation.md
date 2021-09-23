@@ -112,6 +112,10 @@ Back to our PowerCLI terminal that we are logged into our vCenter on, run these 
 
 `$newvm = New-Vm -Name "fog" -VM $base_vm -LinkedClone -ReferenceSnapShot $snapshot -VMHost $vmhost -Datastore $dstore`
 
-`Get-VM -Name fog`
+`$newvm`
 
-All these lines of code creates a cloned VM of the CentOS base we made that we will be using for fog.
+`$newvm | Get-NetworkAdapter | Set-NetworkAdapter -NetworkName 480-WAN -Confirm:$false`
+
+`$newvm | Start-VM`
+
+All these lines of code creates a cloned VM of the CentOS base we made that we will be using for fog, change the network adapter so that it is on our WAN network, and finally start our VM.
