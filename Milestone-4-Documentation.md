@@ -98,5 +98,20 @@ Specify your domain admin creds to login, if successful login, it should look so
 
 SS-2
 
+We will now go back to vCenter and create a new VM and template folder under nadeau.local. Name the folder BASE-VMs and add the CentOS7 base VM we just created onto there.
 
+Back to our PowerCLI terminal that we are logged into our vCenter on, run these following commands:
 
+`$base_vm = Get-VM -Name centos7.2009.base`
+
+`$snapshot = Get-Snapshot -VM $base_vm -Name "Base"`
+
+`$vmhost = Get-VMHost -Name super8.cyber.local`
+
+`$dstore = Get-DataStore datastore2-super8`
+
+`$newvm = New-Vm -Name "fog" -VM $base_vm -LinkedClone -ReferenceSnapShot $snapshot -VMHost $vmhost -Datastore $dstore`
+
+`Get-VM -Name fog`
+
+All these lines of code creates a cloned VM of the CentOS base we made that we will be using for fog.
