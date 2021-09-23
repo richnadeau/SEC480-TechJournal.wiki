@@ -53,3 +53,15 @@
 -Changed DNS server for xubuntu to point to DC8 and installed Remmina on xubuntu as well.
 
 -Installed and configured vCenter and added my Super8.cyber.local ESXi as a Host
+
+**9/23/2021**
+
+-Configured AD as SSO Provider for vCenter
+
+-Licensed vCenter and ESXi
+
+-Created Base CentOS7 image
+
+-Installed PowerShell + PowerCLI onto xubuntu machine
+
+-Created "fog" VM off of Base CentOS7 Image
