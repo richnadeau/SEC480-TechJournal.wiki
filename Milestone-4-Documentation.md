@@ -27,3 +27,18 @@ Test to make sure your domain admin account can login and has permissions. When 
 (SS-3)
 
 ## Licensing vCenter and superx
+
+To assign a license to our vCenter, we will go to out vCenter, login as domain admin, right-click vcenter.nadeau.local, and assign license. Right now it is selected on evaluation license, but we will want to go to new license, put in our vCenter license key (not to be confused with out vSphere license key, we will use that later), then make the license name vcenter-480-f21, then select ok. Go back to assign a license and make sure it looks something like this before continuing:
+
+(SS-1)
+
+Next we will be licensing the our superx esxi. Go to hosts and clusters and drop down until you see superx.cyber.local. Right-click it and hit assign license. Go through the same process and name the license esxi-superx. It should lik this when it's done:
+
+(SS-2)
+
+You can also go to Menu>Administration>Licensing>Licenses to check to make sure your two licenses are now there now. You should no longer get the license warning next time you log into your vCenter.
+
+## CentOS 7 Base Image
+
+
+
