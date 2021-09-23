@@ -50,4 +50,53 @@ Then you will power it on. Press Enter to begin installation process after it bo
 
 (SS-3)
 
-After beginning installation you will want to set root password and create deployer account that shares the same password. Make sure the deployer account is an administrator. When this is finished we will wait for the installation to complete. You will need to reboot in order for installation to complete. 
+After beginning installation you will want to set root password and create deployer account that shares the same password. Make sure the deployer account is an administrator. When this is finished we will wait for the installation to complete. You will need to reboot in order for installation to complete.
+
+When CentOS is booted, log in as root and go to nmtui to make sure the connection is activated automatically, then run updates.
+
+`nmtui`
+
+`yum update -y`
+
+When it finishes the update clean the cache and start the sysprepping process
+
+`yum clean all`
+
+`sys-unconfig`
+
+This should shut down your CentOS box. Before we grab the snapshot we will want to open up the VM Settings, switch CD drive to Client Device and make sure it doesn't connect at power on, then hit ok. Then we will finally grab a base snapshot of that CentOS VM.
+
+## PowerShell(pwsh) Visual Studio Code and PowerCLI
+
+We will begin to get our softwar development enviornment up and running. We are now going to install a snap on our xubuntu box to distribute powershell. Run this on xubuntu
+
+`sudo snap install powershell --classic`
+
+We will now invoke powershell on our xubuntu box:
+
+`pwsh`
+
+In PowerShell, we will want to install PowerCLI:
+
+`Install-Module VMWare.PowerCLI -Scope CurrentUser`
+
+Hit Y for yes
+
+You should check to make sure your PowerCLI installed correctly:
+
+SS-1
+
+We will now finish configuring PowerCLI
+
+`Set-PowerCLIConfiguration -InvalidCertificate Action Ignore`
+
+Lets now try to connect to our vCenter through PowerCLI
+
+`Connect-VIServer -Server vcenter.nadeau.local`
+
+Specify your domain admin creds to login, if successful login, it should look something like this:
+
+SS-2
+
+
+
