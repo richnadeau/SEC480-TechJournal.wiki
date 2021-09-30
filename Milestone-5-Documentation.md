@@ -88,7 +88,7 @@ You have now successfully finished installing FOG!
 
 On our Domain Controller, we will need to create option 66 and 67 in our DHCP Scope options. You can do this through the GUI. Should look something like this:
 
-(SS-1)
+![](https://github.com/richnadeau/SEC480-TechJournal/blob/main/Screenshots/DEPLOY/DEPLOYSS1.PNG?raw=true)
 
 Next we will go back to our xUbuntu VM and invoke a PowerShell terminal via `pwsh`. Follow these commands in the PowerCLI terminal:
 
@@ -134,26 +134,38 @@ After the capture VM is created, DO NOT turn it on yet. We will need to do a few
 
 Then we will go and open https://fog/fog in your environment, log in using fog creds, go to images on the top of the web page and select "create a new image" in the image management page. We are going to set up our image like this: 
 
-(SS-2)
+![](https://github.com/richnadeau/SEC480-TechJournal/blob/main/Screenshots/DEPLOY/DEPLOYSS2.PNG?raw=true)
 
 Select Add when done and then go to "list all images" on the right when it is added. We will now go to vCenter and boot up our xUbuntu capture target. You will boot in the VM's BIOs and will want to change the boot order to look like this.
 
-(SS-3)
+![](https://github.com/richnadeau/SEC480-TechJournal/blob/main/Screenshots/DEPLOY/DEPLOYSS3.PNG?raw=true)
 
 Then go to exit and save & exit. You should now be booting up in a network boot. You will eventually be greeted with a FOG Project screen and will want to select the Quick registration and Inventory option and then Power Off the VM when you are greeted with the PXE boot screen again.  You should now be able to see the host you just took inventory of in the host management page.
 
-(SS-4) 
+![](https://github.com/richnadeau/SEC480-TechJournal/blob/main/Screenshots/DEPLOY/DEPLOYSS4.PNG?raw=true)
+ 
 
 Under task click the capture button to begin prepping for capture. You will be redirected to the capture page where you can select the image you want to capture to via drop down menu (Host Image - xubuntu-20.04) Then Update. Then go back to list all hosts and click the capture button under task again for the host we want to capture. Confirm the task (you can use default options), and then navigate to the task management web page by clicking the task button on the top of the screen, when there it should look like this:
 
-(SS-5)
+![](https://github.com/richnadeau/SEC480-TechJournal/blob/main/Screenshots/DEPLOY/DEPLOYSS5.PNG?raw=true)
 
 Go back to vCenter and go edit settings for your capture target xubuntu VM (boot options) and make sure it goes to BIOS on start up. We can now boot the capture vm up and go to its BIOs. Make sure it is set to boot with network boot still, then save and continue. It should start the capture. If you get something like this popping up on your screen with the storage location being 10.0.17.5:/images/dev/, it is a good sign:
 
-(SS-6)
+![](https://github.com/richnadeau/SEC480-TechJournal/blob/main/Screenshots/DEPLOY/DEPLOYSS6.PNG?raw=true)
 
 After it finishes it will restart, you can power off the capture VM now. Go back to FOG to see if your image was successfully captures, on the image management page you should see this now if it captured successfully:
 
-(SS-7)
+![](https://github.com/richnadeau/SEC480-TechJournal/blob/main/Screenshots/DEPLOY/DEPLOYSS7.PNG?raw=true)
 
-We will next create a new VM on VCenter that we will deploy this image out to.
+We will next create a new VM on vCenter that we will deploy this image out to. Make sure the VM is set up like this before you finish (No ISO required as we are deploying an image, BIOs bootup option selected, and thin provisioned drive as well)
+
+![](https://github.com/richnadeau/SEC480-TechJournal/blob/main/Screenshots/DEPLOY/DEPLOYSS8.PNG?raw=true)
+
+![](https://github.com/richnadeau/SEC480-TechJournal/blob/main/Screenshots/DEPLOY/DEPLOYSS9.PNG?raw=true)
+
+
+Boot up the newly created VM now. Just like we did for the capture vm, make sure network boot is on top of the boot order, then save changes and exit.You will the be greeted with PXE boot and then eventually fog menu. To deploy image, go down to and select deploy image, insert your credentials, then select the xubuntu image (should be the only one up there right now). It will then start to deploy the image we captured earlier onto this VM.
+
+![](https://github.com/richnadeau/SEC480-TechJournal/blob/main/Screenshots/DEPLOY/DEPLOYSS10.PNG?raw=true)
+
+After this, it will successfully launch into your xUbuntu image. You now know how to capture and deploy images!
