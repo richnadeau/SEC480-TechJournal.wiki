@@ -1,5 +1,7 @@
 # Milestone 5 - FOG
 
+## FOG Installation
+
 Turn your CentOS FOG VM on if it is not on already. It should receive an IP address from DHCP if everything is set up correctly so far. We will want to make our FOG VM have a static ip of 10.0.17.5 and make an A record with associated PTR record of it in our DNS. You can add DNS record by doing what we did before by SSH'ing into the Server. Using `nmtui` you can change the static address and change hostname to "fog" as well. Your nmtui should look something like this to change over:
 
 (SS1)
@@ -31,3 +33,46 @@ We will now want to have this drive mount automatically on boot, to do this foll
 Edit the file so it looks like this:
 
 (SS-2)
+
+NOTE: In the file you press tab after `/dev/sdb1`, `/images`, `ext4`, and `defaults` not just hit space.
+
+Save the file. Run the command, `mount -a`, navigate to /images (`cd /images`), and run `ls -l` to make sure everything was done properly up to this points. You should see something like this:
+
+(SS-3)
+
+You should now be all set and you drive should automatically mount to this directory on boot up.
+
+We will now be using an unprivileged user to git clone the FOGProject repo (create normal user if you haven't already!)
+
+`sudo yum install git -y`
+
+`git clone https://github.com/FOGProject/fogproject.git`
+
+When that finishes downloading, we will want to change selinux to be permissive as it can interfere with FOG service.
+
+`sudo nano \etc\selinux\config`
+
+Change\save the file so it looks like this, then reboot.
+
+(SS-4)
+
+When rebooted, log in as unprivileged user and run `sudo fogproject/bin/installfog.sh`
+
+Say no to disabling the firewall. Redhat Based Linux Installation. Normal Installation. No to changing default network interface. No to setting up router address for DHCP. No for DHCP to handle DNS. No for using the FOG Server for DHCP service. No for additional language packs. Yes for HTTPS on our FOG Server. No for changing local hostname (should say fog.your.domain). 
+
+Here is what it should look like before you hit yes to continue:
+
+(SS-5)
+
+You will eventually find you self with a prompt to enter new database root password, enter a password and continue. You will eventually run into a prompt that says Press [Enter] when database is updated/installed do not hit enter but rather open another session as root onto the FOG VM via SSH and update the firewall so it looks like this via firewall-cmd:
+
+(SS-6)
+
+Also, you will need to make sure your file permissions are correct for /images directory. Run these two commands and check to make sure the directory permissions look like this:
+
+`chgrp fogproject /images/`
+
+`chmod 775 /images/`
+
+(SS-7)
+
