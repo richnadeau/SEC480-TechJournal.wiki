@@ -109,3 +109,7 @@ Enter Credentials
 `$linkedname="{0}.linked" -f $vm.name`
 
 `$linkedvm=New-VM -LinkedClone -Name $linkedname -VM $vm -ReferenceSnapshot $snapshot -VMHost $vmhost -Datastore $ds`
+
+`$newvm = New-VM -Name "xubuntu-20.04-base" -VM $linkedvm -VMHost $vmhost -Datastore $ds`
+
+NOTE: This will take a while to clone your VM.
