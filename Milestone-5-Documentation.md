@@ -19,3 +19,15 @@ First Sector: default
 Last Sector: default
 
 Command: `w`
+
+`mkfs.ext4 /dev/sdb1`
+
+We will now want to have this drive mount automatically on boot, to do this follow these commands.
+
+`mkdir /images`
+
+`nano /etc/fstab`
+
+Edit the file so it looks like this:
+
+(SS-2)
