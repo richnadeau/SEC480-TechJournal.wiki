@@ -129,3 +129,9 @@ We can now create a capture VM off of our base image that we created by running 
 `$base_snapshot = Get-Snapshot -VM $base_vm -Name "Based"`
 
 `$capturevm = New-Vm -Name "xubuntu-capture-target" -VM $base_vm -LinkedClone -ReferenceSnapShot $base_snapshot -VMHost $vmhost -Datastore $ds`
+
+After the capture VM is created, DO NOT turn it on yet. We will need to do a few things first. First, lets go and edit settings of the VM in VCenter and go to VM Options>Boot Options>Check During the next boot, force entry into the BIOS setup screen and Save.
+
+Then we will go and open https://fog/fog in your environment, log in using fog creds, go to images on the top of the web page and select "create a new image" in the image management page. We are going to set up our image like this: 
+
+(SS-2)
