@@ -76,3 +76,4 @@ Also, you will need to make sure your file permissions are correct for /images d
 
 (SS-7)
 
+Finally, we can now navigate to https://fog/fog/management/index.php to install/update our FOG Database. Click the button to complete the installation/update and then go to the log in screen. From here we will go back to our session on Fog and hit [Enter] as the database is now installed/updated. It will take a while to compile iPXE binaries
