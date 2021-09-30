@@ -135,3 +135,25 @@ After the capture VM is created, DO NOT turn it on yet. We will need to do a few
 Then we will go and open https://fog/fog in your environment, log in using fog creds, go to images on the top of the web page and select "create a new image" in the image management page. We are going to set up our image like this: 
 
 (SS-2)
+
+Select Add when done and then go to "list all images" on the right when it is added. We will now go to vCenter and boot up our xUbuntu capture target. You will boot in the VM's BIOs and will want to change the boot order to look like this.
+
+(SS-3)
+
+Then go to exit and save & exit. You should now be booting up in a network boot. You will eventually be greeted with a FOG Project screen and will want to select the Quick registration and Inventory option and then Power Off the VM when you are greeted with the PXE boot screen again.  You should now be able to see the host you just took inventory of in the host management page.
+
+(SS-4) 
+
+Under task click the capture button to begin prepping for capture. You will be redirected to the capture page where you can select the image you want to capture to via drop down menu (Host Image - xubuntu-20.04) Then Update. Then go back to list all hosts and click the capture button under task again for the host we want to capture. Confirm the task (you can use default options), and then navigate to the task management web page by clicking the task button on the top of the screen, when there it should look like this:
+
+(SS-5)
+
+Go back to vCenter and go edit settings for your capture target xubuntu VM (boot options) and make sure it goes to BIOS on start up. We can now boot the capture vm up and go to its BIOs. Make sure it is set to boot with network boot still, then save and continue. It should start the capture. If you get something like this popping up on your screen with the storage location being 10.0.17.5:/images/dev/, it is a good sign:
+
+(SS-6)
+
+After it finishes it will restart, you can power off the capture VM now. Go back to FOG to see if your image was successfully captures, on the image management page you should see this now if it captured successfully:
+
+(SS-7)
+
+We will next create a new VM on VCenter that we will deploy this image out to.
