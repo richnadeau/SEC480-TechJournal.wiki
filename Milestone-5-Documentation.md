@@ -117,3 +117,7 @@ NOTE: This will take a while to clone your VM. When it finishes we will then tak
 `$newvm | New-Snapshot -Name "Based"`
 
 `$linkedvm | Remove-VM`
+
+Move the newly created base xubuntu VM as well
+
+`$newvm | Move-VM -Location BASE-VMs`
