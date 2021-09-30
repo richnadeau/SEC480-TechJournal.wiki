@@ -112,4 +112,8 @@ Enter Credentials
 
 `$newvm = New-VM -Name "xubuntu-20.04-base" -VM $linkedvm -VMHost $vmhost -Datastore $ds`
 
-NOTE: This will take a while to clone your VM.
+NOTE: This will take a while to clone your VM. When it finishes we will then take a base snapshot of the cloned VM and remove the temporary linked vm.
+
+`$newvm | New-Snapshot -Name "Based"`
+
+`$linkedvm | Remove-VM`
