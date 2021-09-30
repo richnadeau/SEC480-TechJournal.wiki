@@ -4,7 +4,7 @@
 
 Turn your CentOS FOG VM on if it is not on already. It should receive an IP address from DHCP if everything is set up correctly so far. We will want to make our FOG VM have a static ip of 10.0.17.5 and make an A record with associated PTR record of it in our DNS. You can add DNS record by doing what we did before by SSH'ing into the Server. Using `nmtui` you can change the static address and change hostname to "fog" as well. Your nmtui should look something like this to change over:
 
-(SS1)
+![](https://github.com/richnadeau/SEC480-TechJournal/blob/main/Screenshots/FOG/FOGSS1.PNG?raw=true)
 
 You can use nslookup and try to ping other machines on the WAN network to make sure DNS is working fine for the FOG VM now. We will now need to format our second disk in order for images to be stored onto there. Follow these commands/prompts to format your second drive:
 
@@ -32,13 +32,13 @@ We will now want to have this drive mount automatically on boot, to do this foll
 
 Edit the file so it looks like this:
 
-(SS-2)
+![](https://github.com/richnadeau/SEC480-TechJournal/blob/main/Screenshots/FOG/FOGSS2.PNG?raw=true)
 
 NOTE: In the file you press tab after `/dev/sdb1`, `/images`, `ext4`, and `defaults` not just hit space.
 
 Save the file. Run the command, `mount -a`, navigate to /images (`cd /images`), and run `ls -l` to make sure everything was done properly up to this points. You should see something like this:
 
-(SS-3)
+![](https://github.com/richnadeau/SEC480-TechJournal/blob/main/Screenshots/FOG/FOGSS3.PNG?raw=true)
 
 You should now be all set and you drive should automatically mount to this directory on boot up.
 
@@ -54,7 +54,7 @@ When that finishes downloading, we will want to change selinux to be permissive 
 
 Change\save the file so it looks like this, then reboot.
 
-(SS-4)
+![](https://github.com/richnadeau/SEC480-TechJournal/blob/main/Screenshots/FOG/FOGSS4.PNG?raw=true)
 
 When rebooted, log in as unprivileged user and run `sudo fogproject/bin/installfog.sh`
 
@@ -62,11 +62,11 @@ Say no to disabling the firewall. Redhat Based Linux Installation. Normal Instal
 
 Here is what it should look like before you hit yes to continue:
 
-(SS-5)
+![](https://github.com/richnadeau/SEC480-TechJournal/blob/main/Screenshots/FOG/FOGSS5.PNG?raw=true)
 
 You will eventually find you self with a prompt to enter new database root password, enter a password and continue. You will eventually run into a prompt that says Press [Enter] when database is updated/installed do not hit enter but rather open another session as root onto the FOG VM via SSH and update the firewall so it looks like this via firewall-cmd:
 
-(SS-6)
+![](https://github.com/richnadeau/SEC480-TechJournal/blob/main/Screenshots/FOG/FOGSS6.PNG?raw=true)
 
 Also, you will need to make sure your file permissions are correct for /images directory. Run these two commands and check to make sure the directory permissions look like this:
 
@@ -74,13 +74,13 @@ Also, you will need to make sure your file permissions are correct for /images d
 
 `chmod 775 /images/`
 
-(SS-7)
+![](https://github.com/richnadeau/SEC480-TechJournal/blob/main/Screenshots/FOG/FOGSS7.PNG?raw=true)
 
 Finally, we can now navigate to https://fog/fog/management/index.php to install/update our FOG Database. Click the button to complete the installation/update and then go to the log in screen. From here we will go back to our session on Fog and hit [Enter] as the database is now installed/updated. It will take a while to compile iPXE binaries. After it finishes compiling those, you can login with the default credentials here (https://fog/fog/management/) that will be given to you at the end of the installation in your SSH session (should be fog/password you will want to change this ASAP).
 
 In the browser, login with the default credentials.When logged in you can go to the top of the site and hit users>List all users>Fog>Change Password. You will be able to change the default password here:
 
-(SS-8)
+![](https://github.com/richnadeau/SEC480-TechJournal/blob/main/Screenshots/FOG/FOGSS8.PNG?raw=true)
 
 You have now successfully finished installing FOG!
 
