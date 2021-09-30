@@ -76,4 +76,11 @@ Also, you will need to make sure your file permissions are correct for /images d
 
 (SS-7)
 
-Finally, we can now navigate to https://fog/fog/management/index.php to install/update our FOG Database. Click the button to complete the installation/update and then go to the log in screen. From here we will go back to our session on Fog and hit [Enter] as the database is now installed/updated. It will take a while to compile iPXE binaries
+Finally, we can now navigate to https://fog/fog/management/index.php to install/update our FOG Database. Click the button to complete the installation/update and then go to the log in screen. From here we will go back to our session on Fog and hit [Enter] as the database is now installed/updated. It will take a while to compile iPXE binaries. After it finishes compiling those, you can login with the default credentials here (https://fog/fog/management/) that will be given to you at the end of the installation in your SSH session (should be fog/password you will want to change this ASAP).
+
+In the browser, login with the default credentials.When logged in you can go to the top of the site and hit users>List all users>Fog>Change Password. You will be able to change the default password here:
+
+(SS-8)
+
+You have now successfully finished installing FOG!
+
