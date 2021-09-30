@@ -84,3 +84,28 @@ In the browser, login with the default credentials.When logged in you can go to 
 
 You have now successfully finished installing FOG!
 
+## Capture and Deploy Images
+
+On our Domain Controller, we will need to create option 66 and 67 in our DHCP Scope options. You can do this through the GUI. Should look something like this:
+
+(SS-1)
+
+Next we will go back to our xUbuntu VM and invoke a PowerShell terminal via `pwsh`. Follow these commands in the PowerCLI terminal:
+
+`$vserver="vcenter.nadeau.local"`
+
+`Connect-VIServer($vserver)`
+
+Enter Credentials
+
+`$vm=Get-VM -Name xubuntu-wan`
+
+`$snapshot=Get-Snapshot -VM $vm -Name "Based"`
+
+`$vmhost=Get-VMHost -Name "super8.cyber.local"`
+
+`$ds=Get-Datastore -Name datastore2-super8`
+
+`$linkedname="{0}.linked" -f $vm.name`
+
+`$linkedvm=New-VM -LinkedClone -Name $linkedname -VM $vm -ReferenceSnapshot $snapshot -VMHost $vmhost -Datastore $ds`
