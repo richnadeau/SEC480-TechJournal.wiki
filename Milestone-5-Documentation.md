@@ -121,3 +121,11 @@ NOTE: This will take a while to clone your VM. When it finishes we will then tak
 Move the newly created base xubuntu VM as well
 
 `$newvm | Move-VM -Location BASE-VMs`
+
+We can now create a capture VM off of our base image that we created by running these commands:
+
+`$base_vm = Get-VM -Name xubuntu-20.04-base`
+
+`$base_snapshot = Get-Snapshot -VM $base_vm -Name "Based"`
+
+`$capturevm = New-Vm -Name "xubuntu-capture-target" -VM $base_vm -LinkedClone -ReferenceSnapShot $base_snapshot -VMHost $vmhost -Datastore $ds`
