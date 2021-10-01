@@ -65,3 +65,15 @@
 -Installed PowerShell + PowerCLI onto xubuntu machine
 
 -Created "fog" VM off of Base CentOS7 Image via PowerCLI
+
+**9/30/21**
+
+-Configured Second Disk on "fog" VM
+
+-Installed FOG on "FOG" VM
+
+-Added DHCP options so PXE boot would work for FOG
+
+-Successfully captured images of base xUbuntu and base CentOS7 using FOG
+
+-Successfully deployed images of base xUbuntu and base CentOS7 using FOG
