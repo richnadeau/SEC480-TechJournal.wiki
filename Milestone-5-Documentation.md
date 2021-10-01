@@ -169,3 +169,23 @@ Boot up the newly created VM now. Just like we did for the capture vm, make sure
 ![](https://github.com/richnadeau/SEC480-TechJournal/blob/main/Screenshots/DEPLOY/DEPLOYSS10.PNG?raw=true)
 
 After this, it will successfully launch into your xUbuntu image. You now know how to capture and deploy images!
+
+Since we already have a CentOS base VM, here is how we can create a capture VM for CentOS. Create a new PowerCLI session on xubuntu and run these commands:
+
+`$vserver="vcenter.nadeau.local"`
+
+`Connect-VIServer($vserver)`
+
+Enter Credentials
+
+`$base_vm=Get-VM -Name centos7.2009.base`
+
+`$base_snapshot=Get-Snapshot -VM $base_vm -Name "Based"`
+
+`$ds=Get-Datastore -Name datastore2-super8`
+
+`$vmhost=Get-VMHost -Name "superx.cyber.local`
+
+`$capturevm = New-Vm -Name "centos7-capture-target" -VM $base_vm -LinkedClone -ReferenceSnapShot $base_snapshot -VMHost $vmhost -Datastore $ds`
+
+Then follow the same steps we did for the xUbuntu capture and deploy and you should be able to successfully have a centos7 image ready for deployment when needed.
