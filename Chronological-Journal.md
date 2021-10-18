@@ -97,3 +97,7 @@
 **10/17/21**
 
 -Worked a lot on PowerShell Script and have it to a point where it works besides graceful fails. (No luck with them yet)
+
+**10/18/21**
+
+-Worked on it a bit more with no luck. Need to work on other assignments for Capstone/Other classes so demoing and submitting the mostly working code
