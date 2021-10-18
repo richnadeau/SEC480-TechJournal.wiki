@@ -77,3 +77,23 @@
 -Successfully captured images of base xUbuntu and base CentOS7 using FOG
 
 -Successfully deployed images of base xUbuntu and base CentOS7 using FOG
+
+**10/7/21**
+
+-Installed Visual Studio Code onto my xUbuntu machine
+
+-Cloned/Linked my SEC-480 GitHub repo to VSC
+
+-Installed PowerShell Extension
+
+**10/14/21**
+
+-Begun working on Script for creating Linked/Full Clones from base snapshot
+
+**10/16/21**
+
+-Met with Devin for some help with PowerShell Script
+
+**10/17/21**
+
+-Worked a lot on PowerShell Script and have it to a point where it works besides graceful fails. (No luck with them yet)
