@@ -15,3 +15,5 @@ Next we will install the PowerShell extension for VScode. Go to the extensions t
 ![](https://github.com/richnadeau/SEC480-TechJournal/blob/main/Screenshots/VSCODE/VSCODESS2.PNG?raw=true)
 
 Click "Install" to install the extension and it should install. Now you can create .ps1 scripts and push them to your GitHub Repository!
+
+[Here](https://github.com/richnadeau/SEC480-TechJournal/blob/main/480-utils/480-utils.ps1) is where you can find my PowerShell script that I created for making Linked/Full Clones from SnapShots in my vCenter environment. [Here](https://github.com/richnadeau/SEC480-TechJournal/blob/main/480-utils/480-utils.json) is where you can find my default JSON file.
