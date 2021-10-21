@@ -24,3 +24,6 @@ The function startVMs in my 480-utils.ps1 script is what is used to start VMs in
 
 ## Setting Network Adapter(s) for a VM
 
+The function setNetwork allows us to set all network adapters on a target VM to different virtual networks. Parameters include -vmName, -networkName, and -vcenter_server with only -vmName and -networkName being required. By default it will use vcenter server as stated in JSON file. Below is a working command for the function.
+
+`setNetwork -vmName blue8-fw -networkName "BLUE8-WAN" -vcenter_server vcenter.nadeau.local`
