@@ -17,3 +17,10 @@ Using the script, you should be able to create a based and linked clone using th
 `cloner -config_path ./480-utils.json`
 
 ## Starting up a VM
+
+The function startVMs in my 480-utils.ps1 script is what is used to start VMs in my vsphere environment. Parameters for this fuction are -Name -vcenter_server and -Force with only the -Name parameter being required. By default it will use my vcenter server as stated in the JSON file and it will not be forced so it will ask for confirmation before starting the VM. Below is a working command for this function.
+
+`startVMs -Name blue8-fw -vcenter_server vcenter.nadeau.local -Force $true`
+
+## Setting Network Adapter(s) for a VM
+
