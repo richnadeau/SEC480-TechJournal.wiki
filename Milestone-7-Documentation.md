@@ -37,3 +37,21 @@ The function getIP allows us to retrieve the first IP address a VM is using. Thi
 `getIP -vmName blue8-fw -vcenter_server vcenter.nadeau.local`
 
 ## Installing Ansible
+
+To install Ansible run this command on your xUbuntu box:
+
+`sudo apt install ansible sshpass python3-paramiko`
+
+Then make directories in your 480-utils directory for ansible:
+
+`mkdir ansible`
+
+`cd ansible`
+
+`mkdir blue8-fw`
+
+Create this ansible.cfg in the ansible directory and this vyos1.txt in the blue8-fw directory. Now you should be able to ping host using this ansible command in ansible directory:
+
+`ansible vyos -m ping -i blue8-fw/vyos.txt --user vyos --ask-pass`
+
+
