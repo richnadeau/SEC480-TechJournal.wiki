@@ -101,3 +101,11 @@
 **10/18/21**
 
 -Worked on it a bit more with no luck. Need to work on other assignments for Capstone/Other classes so demoing and submitting the mostly working code
+
+**10/21/21**
+
+-Added Functions for Milestone 7 to powershell script
+
+-Installed Ansible on xUbuntu
+
+-Created Playbook, Ansible Config file, and was able to automate the firewall's configuration successfully.
