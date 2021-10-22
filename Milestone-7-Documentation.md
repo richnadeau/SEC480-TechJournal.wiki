@@ -14,6 +14,8 @@ The function createNetwork in my 480-utils.ps1 is what is used to create a new n
 
 Using the script, you should be able to create a based and linked clone using the cloner function. Just remember after making the base clone of your firewall to take a snapshot of your clone before starting it up in the next step. The command below should work if using your 480-utils.
 
+**BIG NOTE FOR THIS:** In order for this to work after cloning the base, you need to make sure that your base snapshot for vyps has all three things checked off. eth0 (or which every interface you decide will be on 480-WAN) needs to be set to get DHCP address, SSH must be enabled, and you MUST delete all hw-id (mac addresses) from your interfaces before snapshotting you base snapshot. This is because VSphere will give your clone new mac addresses when it gets cloned causing interface based configurations (DHCP) to disappear as you are given new interfaces. 
+
 `cloner -config_path ./480-utils.json`
 
 ## Starting up a VM
