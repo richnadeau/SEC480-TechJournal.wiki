@@ -56,7 +56,7 @@ Create this [ansible.cfg](https://github.com/richnadeau/SEC480-TechJournal/blob/
 
 ## Configuring you vyos VM using Ansible
 
-Make a config file similar to this ([config.boot.j2](https://github.com/richnadeau/SEC480-TechJournal/blob/main/480-utils/ansible/files/vyos/config.boot.j2)) with your own encrypted password in it and make a playbook file like [https://github.com/richnadeau/SEC480-TechJournal/blob/main/480-utils/ansible/vyos-config.yml](vyos-config.yml) then run this following command in the ansible directory:
+Make a config file similar to this ([config.boot.j2](https://github.com/richnadeau/SEC480-TechJournal/blob/main/480-utils/ansible/files/vyos/config.boot.j2)) with your own encrypted password in it and make a playbook file like [vyos-config.yml](https://github.com/richnadeau/SEC480-TechJournal/blob/main/480-utils/ansible/vyos-config.yml) then run this following command in the ansible directory:
 
 `ansible-playbook -i inventories/vyos8.txt --user vyos --ask-pass vyos-config.yml`
 
