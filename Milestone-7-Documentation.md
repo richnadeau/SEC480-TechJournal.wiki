@@ -29,3 +29,11 @@ The function startVMs in my 480-utils.ps1 script is what is used to start VMs in
 The function setNetwork allows us to set all network adapters on a target VM to different virtual networks. Parameters include -vmName, -networkName, and -vcenter_server with only -vmName and -networkName being required. By default it will use vcenter server as stated in JSON file. Below is a working command for the function.
 
 `setNetwork -vmName blue8-fw -networkName "BLUE8-WAN" -vcenter_server vcenter.nadeau.local`
+
+## Getting the First IP address from a VM
+
+The function getIP allows us to retrieve the first IP address a VM is using. This is helpful for getting the IP of the firewall we just cloned as it will be getting a DHCP address. The parameters for this function are -vmName and -vcenter_server with only -vmName being needed. Here is an example of running the function on the script.
+
+`getIP -vmName blue8-fw -vcenter_server vcenter.nadeau.local`
+
+## Installing Ansible
