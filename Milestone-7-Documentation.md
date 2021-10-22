@@ -50,7 +50,7 @@ Then make directories in your 480-utils directory for ansible:
 
 `mkdir blue8-fw`
 
-Create this ansible.cfg in the ansible directory and this vyos1.txt in the blue8-fw directory. Now you should be able to ping host using this ansible command in ansible directory:
+Create this [ansible.cfg](https://github.com/richnadeau/SEC480-TechJournal/blob/main/480-utils/ansible/ansible.cfg) in the ansible directory and this [vyos1.txt](https://github.com/richnadeau/SEC480-TechJournal/blob/main/480-utils/ansible/blue8-fw/vyos1.txt) in the blue8-fw directory. Now you should be able to ping host using this ansible command in ansible directory:
 
 `ansible vyos -m ping -i blue8-fw/vyos.txt --user vyos --ask-pass`
 
