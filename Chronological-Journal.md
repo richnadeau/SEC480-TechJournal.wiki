@@ -109,3 +109,17 @@
 -Installed Ansible on xUbuntu
 
 -Created Playbook, Ansible Config file, and was able to automate the firewall's configuration successfully.
+
+**10/28/21**
+
+-Finished Ansible Playbook for configuring vyOS DHCP
+
+-Started Ansible Script for CentOS config
+
+**10/31/21**
+
+-Finished Ansible Script for CentOS config
+
+-Made baseline snapshot for Ubuntu server 20.04
+
+-Finished Ansible Script for Ubuntu Server config
