@@ -7,7 +7,7 @@ TIP: If recieving this following error shown below while trying to run a playboo
 
 This is the order I ran my playbooks so that they worked:
 
-This playbook is for setting up the cockpit dashboard that the other linux machines will be added to when they are set up.
+This [playbook](https://github.com/richnadeau/SEC480-TechJournal/blob/main/480-utils/ansible/cockpit-playbook.yml) is for setting up the cockpit dashboard that the other linux machines will be added to when they are set up.
 
 `ansible-playbook -i inventories/cockpit.yaml --ask-pass cockpit-playbook.yml -K`
 
