@@ -123,3 +123,15 @@
 -Made baseline snapshot for Ubuntu server 20.04
 
 -Finished Ansible Script for Ubuntu Server config
+
+**11/4/21**
+
+-Started and finished Ansible Playbook for cockpit dashboard server
+
+-Figured out how to fix MitM suspicious error (delete known_hosts)
+
+**11/5/21**
+
+-Edited Ubuntu and Centos Playbooks to deploy cockpit
+
+-Added Centos and Ubuntu boxes to cockpit dashboards
