@@ -6,3 +6,6 @@ After sysprepping the server and taking a base snapshot. clone it and put it on 
 
 Next I booted up and configured the networking for the new server core via Ansible. Here is the [inventory](https://github.com/richnadeau/SEC480-TechJournal/blob/main/480-utils/ansible/inventories/windows.yaml), [playbook](https://github.com/richnadeau/SEC480-TechJournal/blob/main/480-utils/ansible/windows-networking.yml), and this [dhcp-to-static](https://github.com/richnadeau/SEC480-TechJournal/blob/main/480-utils/ansible/files/dhcp-to-static.ps1.j2) powershell script (via jinja) to run this.
 
+Next I installed Domain Services and forest via ansible. Here is the [inventory](https://github.com/richnadeau/SEC480-TechJournal/blob/main/480-utils/ansible/inventories/windows.yaml), [playbook](https://github.com/richnadeau/SEC480-TechJournal/blob/main/480-utils/ansible/windows-domain.yml).
+
+Finally I added OUs to the domain by installing a module that supports adding OUs via Ansible. After that, I was able to add a new OU where I wanted on the domain via prompts. Here is the [inventory](https://github.com/richnadeau/SEC480-TechJournal/blob/main/480-utils/ansible/inventories/windows.yaml) and here is the [playbook](https://github.com/richnadeau/SEC480-TechJournal/blob/main/480-utils/ansible/create-ous.yml).
