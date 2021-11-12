@@ -135,3 +135,13 @@
 -Edited Ubuntu and Centos Playbooks to deploy cockpit
 
 -Added Centos and Ubuntu boxes to cockpit dashboards
+
+**11/11/21**
+
+-Sysprepped Windows Core Server
+
+-Made Ansible Playbooks for DHCP Reservation, Network Configuration, Domain Install/Config, and OU Creation
+
+-Made Inventory for Windows Core Server
+
+-dc-blue8 created and setup using Ansible Playbooks
