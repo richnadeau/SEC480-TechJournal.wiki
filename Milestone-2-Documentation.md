@@ -91,7 +91,7 @@ Moving onto DHCP, this is how you will want to configure it on SSH PowerShell se
 
 NOTE: If you are having trouble with the above command make sure the account you are using is an Enterprise Admin.
 
-`Name "DHCP Scope" -StartRange 10.0.17.101 -EndRange 10.0.17.150 -SubnetMask 255.255.255.0`
+`Add-DhcpServerV4Scope -Name "DHCP Scope" -StartRange 10.0.17.101 -EndRange 10.0.17.150 -SubnetMask 255.255.255.0`
 
 `Set-DhcpServerV4OptionValue -DnsServer 10.0.17.4 -Router 10.0.17.2`
 
